@@ -1,0 +1,21 @@
+    cd /home/usman-malik/Desktop/voice_agent
+
+    cat << 'EOF' > .gitignore
+    # Virtual environments
+    venv/
+    .venv/
+    env/
+
+    # Environment variables & API keys
+    .env
+    *.env
+
+    # Python cache
+    __pycache__/
+    *.py[cod]
+
+    # IDE & OS files
+    .zed/
+    .vscode/
+    .DS_Store
+    EOF

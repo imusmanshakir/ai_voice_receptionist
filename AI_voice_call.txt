@@ -1,0 +1,114 @@
+Here's the idea:
+- Asterisk: Our own telephone server (PBX).
+- Linphone: A free SIP phone application installed on your smartphone.
+- Gemini Live: The AI that listens and speaks.
+- FastAPI: Connects the telephone system to Gemini.
+- React + Tailwind: Our management dashboard.
+
+| Step | What you will learn |
+|---|---|
+| 1 | Python virtual environment and React setup |
+| 2 | FastAPI fundamentals and backend structure |
+| 3 | Asterisk configuration and SIP registration |
+| 4 | How AudioSocket works |
+| 5 | Building an asynchronous Python TCP server |
+| 6 | Audio formats, PCM, sample rates and resampling |
+| 7 | Connecting Gemini Live API |
+| 8 | Streaming audio between Asterisk and Gemini |
+| 9 | Conversation management and function calling |
+| 10 | SQLite and lead extraction |
+| 11 | React dashboard and backend integration |
+
+        YOUR SMARTPHONE
+        (Linphone App)
+               |
+               | SIP Call
+               v
+         ASTERISK PBX
+         (Ubuntu Laptop)
+               |
+               | AudioSocket (TCP)
+               v
+        PYTHON / FASTAPI
+               |
+         Audio Processing
+          8kHz -> 16kHz
+               |
+               v
+          GEMINI LIVE
+          (AI Agent)
+               |
+         Generated Audio
+          24kHz -> 8kHz
+               |
+               v
+         ASTERISK PBX
+               |
+               v
+        YOUR SMARTPHONE
+
+
+        REACT DASHBOARD
+               |
+               v
+           FASTAPI
+               |
+          SQLITE DB
+               |
+        Call History
+        Transcripts
+        Lead Summaries
+
+        voice-agent/
+│
+├── app/
+│   ├── main.py
+│   │
+│   ├── api/
+│   │   ├── calls.py
+│   │   ├── webhooks.py
+│   │   └── crm.py
+│   │
+│   ├── services/
+│   │   ├── call_manager.py
+│   │   ├── telephony.py
+│   │   ├── voice_agent.py
+│   │   ├── transcription.py
+│   │   └── summarization.py
+│   │
+│   ├── integrations/
+│   │   ├── crm_client.py
+│   │   └── sip_provider.py
+│   │
+│   ├── workers/
+│   │   └── call_worker.py
+│   │
+│   ├── models/
+│   │   ├── customer.py
+│   │   ├── call.py
+│   │   └── summary.py
+│   │
+│   └── database/
+│       └── connection.py
+│
+├── tests/
+├── Dockerfile
+├── requirements.txt
+└── .env.example
+
+
+
+
+          YOUR UBUNTU MACHINE
+                   |
+                   v
+                ASTERISK
+                   |
+           +-------+-------+
+           |               |
+           v               v
+        Extension        Extension
+           1001             1002
+           |                 |
+           v                 v
+        Linphone           Zoiper
