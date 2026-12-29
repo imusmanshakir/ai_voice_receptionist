@@ -1,21 +1,65 @@
-    cd /home/usman-malik/Desktop/voice_agent
+# ==========================================
+# Python & Virtual Environments
+# ==========================================
+venv/
+.venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.coverage
+htmlcov/
+**/venv/
+**/.venv/
+node_modules/
+**/node_modules/
+dist/
+build/
+EOF
 
-    cat << 'EOF' > .gitignore
-    # Virtual environments
-    venv/
-    .venv/
-    env/
+# ==========================================
+# React, Node & Tailwind CSS
+# ==========================================
+node_modules/
+dist/
+build/
+.vite/
+.next/
+out/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.eslintcache
+.stylelintcache
 
-    # Environment variables & API keys
-    .env
-    *.env
+# ==========================================
+# Environment Variables & Secrets
+# ==========================================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.pem
+*.key
 
-    # Python cache
-    __pycache__/
-    *.py[cod]
-
-    # IDE & OS files
-    .zed/
-    .vscode/
-    .DS_Store
-    EOF
+# ==========================================
+# Ubuntu / Linux & Editors
+# ==========================================
+*~
+.directory
+.Trash-*
+.fuse_hidden*
+.nfs*
+.vscode/
+.idea/
+.zed/
+*.swp
+*.swo
